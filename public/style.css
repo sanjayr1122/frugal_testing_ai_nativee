@@ -1,0 +1,63 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111827;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    text-align: center;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #9ca3af;
+    margin-bottom: 25px;
+}
+
+.status-panel {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #d1d5db;
+}
+
+#appStatus {
+    color: #facc15;
+}
+
+canvas {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    background: #1f2937;
+    border: 2px solid #475569;
+    border-radius: 8px;
+}
+
+.info-panel {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+    color: #9ca3af;
+    flex-wrap: wrap;
+}

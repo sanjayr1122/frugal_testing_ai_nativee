@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shadow DOM Accessibility Testbed</title>
+
+    <style>
+        body {
+            background: #111827;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Shadow DOM Accessibility Testbed</h1>
+
+    <p>Nested closed boundaries with randomized classes.</p>
+
+    <secure-app></secure-app>
+
+    <script>
+
+        // Generate randomized class names
+        function randomClass() {
+            return "obf_" + crypto.randomUUID()
+                .replace(/-/g, "");
+        }
+
+        // Level 3: Deeply nested target
+        class SecureAction extends HTMLElement {
+
+            constructor() {
+                super();
+
+                const root = this.attachShadow({
+                    mode: "closed"
+                });
+
+                root.innerHTML = `
+                    <style>
+                        button {
+                            background: #16a34a;
+                            color: white;
+                            padding: 15px 25px;
+                            border: none;
+                            border-radius: 8px;
+                            cursor: pointer;
+                            font-size: 16px;
+                        }
+
+                        p {
+                            color: white;
+                        }
+                    </style>
+
+                    <button
+                        class="${randomClass()}"
+                        aria-label="Confirm transaction"
+                        aria-pressed="false">
+                        Confirm Transaction
+                    </button>
+
+                    <p
+                        class="${randomClass()}"
+                        role="alert"
+                        aria-live="assertive">
+                    </p>
+                `;
+
+                const button = root.querySelector("button");
+                const alert = root.querySelector('[role="alert"]');
+
+                button.addEventListener("click", () => {
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        "true"
+                    );
+
+                    alert.textContent =
+                        "Transaction confirmed successfully.";
+
+                    console.log("Target action successful.");
+
+                });
+            }
+        }
+
+        customElements.define(
+            "secure-action",
+            SecureAction
+        );
+
+        // Level 2: Nested closed Shadow DOM
+        class SecurePanel extends HTMLElement {
+
+            constructor() {
+                super();
+
+                const root = this.attachShadow({
+                    mode: "closed"
+                });
+
+                root.innerHTML = `
+                    <section
+                        class="${randomClass()}"
+                        role="group"
+                        aria-label="Transaction controls">
+
+                        <secure-action
+                            class="${randomClass()}">
+                        </secure-action>
+
+                    </section>
+                `;
+            }
+        }
+
+        customElements.define(
+            "secure-panel",
+            SecurePanel
+        );
+
+        // Level 1: Outer closed Shadow DOM
+        class SecureApp extends HTMLElement {
+
+            constructor() {
+                super();
+
+                const root = this.attachShadow({
+                    mode: "closed"
+                });
+
+                root.innerHTML = `
+                    <section
+                        class="${randomClass()}"
+                        role="region"
+                        aria-label="Secure transaction workspace">
+
+                        <secure-panel
+                            class="${randomClass()}">
+                        </secure-panel>
+
+                    </section>
+                `;
+            }
+        }
+
+        customElements.define(
+            "secure-app",
+            SecureApp
+        );
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Race Automation Testbed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Dynamic Canvas Testbed</h1>
+
+        <p class="description">
+            HTML5 Canvas - Real-Time Grid Monitoring
+        </p>
+
+        <div class="status-panel">
+            <span>Application Status:</span>
+            <strong id="appStatus">LOADING</strong>
+        </div>
+
+        <canvas
+            id="gameCanvas"
+            width="800"
+            height="600">
+        </canvas>
+
+        <div class="info-panel">
+            <p>Grid Size: 10 × 10</p>
+            <p>Inactive: Grey</p>
+            <p>Active: Green</p>
+        </div>
+
+    </main>
+
+    <script src="canvas.js"></script>
+
+</body>
+</html>
